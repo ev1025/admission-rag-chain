@@ -262,6 +262,11 @@ async def prepare_pdf_data(
                         )
                         docs_to_upsert.extend(doc_list)
 
+    # 드라이브를 못 읽었거나 PDF가 없으면 멈춘다 (그대로 가면 기존 문서가 전부 삭제 대상이 된다)
+    if not drive_ids:
+        print("🚨 드라이브에서 PDF를 하나도 찾지 못해 건너뜁니다. 기존 문서는 지우지 않습니다.")
+        return [], []
+
     delete_ids = list(existing_ids - drive_ids)
     
     if len(docs_to_upsert) > 0:

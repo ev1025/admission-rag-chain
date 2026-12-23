@@ -142,6 +142,11 @@ def prepare_sheet_data(
                 "document": Document(page_content=page_content, metadata=_metadata)
             })
 
+    # 시트를 못 읽었거나 쓸 문서가 없으면 멈춘다 (그대로 가면 기존 문서가 전부 삭제 대상이 된다)
+    if not sheet_ids:
+        print("🚨 시트에서 문서를 하나도 얻지 못해 건너뜁니다. 기존 문서는 지우지 않습니다.")
+        return [], []
+
     # 삭제 대상 ID 계산
     delete_ids = list(existing_doc_ids - sheet_ids)
 
